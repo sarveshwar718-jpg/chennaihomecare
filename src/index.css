@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted Bricolage Grotesque (600, 800) & Catamaran (400, 600, 800) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-800-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/catamaran-tamil-400-normal.woff2') format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/catamaran-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/catamaran-tamil-600-normal.woff2') format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/catamaran-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/catamaran-tamil-800-normal.woff2') format('woff2');
+  unicode-range: U+0964-0965,U+0B82-0BFA,U+200C-200D,U+20B9,U+25CC;
+}
+
+@font-face {
+  font-family: 'Catamaran';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('/fonts/catamaran-latin-800-normal.woff2') format('woff2');
+}
+
+@layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-[#F4F6F8] text-[#1F2937] antialiased font-body;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', 'Catamaran', 'Noto Sans Tamil', sans-serif;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-wrap: balance;
+    font-weight: 800;
+  }
+
+  /* Tamil script sizing: +1px larger with 1.65 line height */
+  html[lang='ta'] body {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  html[lang='ta'] .text-xs {
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  html[lang='ta'] .text-sm {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  html[lang='ta'] .text-base {
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  html[lang='ta'] .text-lg {
+    font-size: 19px;
+    line-height: 1.65;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+}
+
+@layer components {
+  .mobile-viewport {
+    @apply max-w-[430px] mx-auto min-h-screen bg-[#F4F6F8] relative flex flex-col border-x border-[#E5E7EB] shadow-medium;
+  }
+
+  .agency-card {
+    @apply bg-white border border-[#D1D5DB] rounded-xl p-4 shadow-soft transition-all duration-150 relative;
+  }
+
+  .agency-card-interactive {
+    @apply bg-white border border-[#D1D5DB] rounded-xl p-4 shadow-soft hover:border-chc-teal active:scale-[0.97] transition-transform duration-150 cursor-pointer relative;
+  }
+
+  .btn-agency-primary {
+    @apply w-full bg-chc-teal text-white font-body font-semibold py-3 px-4 rounded-xl border border-chc-teal-dark
+           active:scale-[0.97] hover:bg-chc-teal-dark transition-transform duration-150 text-sm flex items-center justify-center gap-2 shadow-soft disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-agency-yellow {
+    @apply w-full bg-chc-yellow text-[#1F2937] font-body font-semibold py-3 px-4 rounded-xl border border-chc-yellow-dark
+           active:scale-[0.97] hover:brightness-105 transition-transform duration-150 text-sm flex items-center justify-center gap-2 shadow-soft disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-agency-outline {
+    @apply w-full bg-white text-[#1F2937] font-body font-semibold py-3 px-4 rounded-xl border border-[#CBD5E1]
+           active:scale-[0.97] hover:bg-gray-50 transition-transform duration-150 text-sm flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-agency-call {
+    @apply bg-chc-teal text-white text-xs font-body font-semibold px-3 py-2 rounded-lg border border-chc-teal-dark
+           active:scale-[0.95] hover:bg-chc-teal-dark transition-transform duration-150 inline-flex items-center gap-1.5 shadow-soft;
+  }
+
+  .input-agency {
+    @apply w-full px-3.5 py-3 text-sm bg-white border border-[#CBD5E1] rounded-lg text-[#1F2937]
+           placeholder-gray-400 focus:outline-none focus:border-chc-teal focus:ring-1 focus:ring-chc-teal transition-all font-body;
+  }
+
+  .tabular-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
