@@ -12,6 +12,19 @@ const ensureSuperAdmin = (phone) => {
   }
 };
 
+const DEFAULT_SUB_SERVICE_IMAGES = INITIAL_SUB_SERVICES.reduce((acc, item) => {
+  acc[item.id] = item.imageUrl;
+  return acc;
+}, {});
+
+export const resolveSubServiceImageUrl = (subId, rawUrl) => {
+  const clean = typeof rawUrl === 'string' ? rawUrl.trim() : '';
+  if (!clean || clean.startsWith('/images/services/') && clean.endsWith('.webp')) {
+    return DEFAULT_SUB_SERVICE_IMAGES[subId] || '/images/cleaning.jpg';
+  }
+  return clean;
+};
+
 export const mapDbSubService = (row) => ({
   id: row.id,
   categoryId: row.category_id,
@@ -21,7 +34,7 @@ export const mapDbSubService = (row) => ({
   descriptionTa: row.description_ta || row.description,
   durationMin: row.duration_min !== null && row.duration_min !== undefined ? Number(row.duration_min) : null,
   priceFrom: row.price_from !== null && row.price_from !== undefined ? Number(row.price_from) : null,
-  imageUrl: row.image_url || `/images/services/${row.id.replace(/_/g, '-')}.webp`,
+  imageUrl: resolveSubServiceImageUrl(row.id, row.image_url),
   active: row.active !== false,
   sortOrder: Number(row.sort_order ?? 0),
 });
@@ -31,7 +44,15 @@ export const fetchCategoriesCatalog = () => {
     const saved = localStorage.getItem(CATEGORIES_STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map((cat) => {
+          const def = SERVICE_CATEGORIES.find((c) => c.id === cat.id);
+          return {
+            ...cat,
+            image: cat.image || def?.image || `/images/${cat.id.replace(/_/g, '-')}.jpg`,
+          };
+        });
+      }
     }
   } catch {
     // ignore
@@ -72,7 +93,12 @@ export const fetchSubServicesCatalog = async () => {
     const saved = localStorage.getItem(SUB_SERVICES_STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.map((item) => ({
+          ...item,
+          imageUrl: resolveSubServiceImageUrl(item.id, item.imageUrl),
+        }));
+      }
     }
   } catch {
     // ignore
@@ -98,9 +124,7 @@ export const saveSubServiceRecord = async (subService, adminPhone) => {
       subService.priceFrom !== '' && subService.priceFrom !== null && subService.priceFrom !== undefined
         ? Number(subService.priceFrom)
         : null,
-    imageUrl:
-      subService.imageUrl?.trim() ||
-      `/images/services/${(subService.id || subService.name).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.webp`,
+    imageUrl: resolveSubServiceImageUrl(subService.id, subService.imageUrl),
     active: subService.active !== false,
     sortOrder: Number(subService.sortOrder ?? 99),
   };

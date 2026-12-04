@@ -109,6 +109,7 @@ const CAROUSEL_SLIDES = [
     iconColor: '#0E7C86',
     bgColor: '#EBF5F6',
     dominantColor: '#D6E8EA',
+    imagePosition: 'object-[50%_12%]',
     badge: 'Deep clean',
   },
 ];
@@ -384,7 +385,9 @@ export default function LoginScreen() {
                     onError={() =>
                       setFailedSlides((prev) => ({ ...prev, [activeSlideData.id]: true }))
                     }
-                    className={`absolute inset-0 w-full h-full object-cover object-top block transition-opacity duration-300 ${
+                    className={`absolute inset-0 w-full h-full object-cover ${
+                      activeSlideData.imagePosition || 'object-top'
+                    } block transition-opacity duration-300 ${
                       loadedSlides[activeSlideData.id] ? 'opacity-100' : 'opacity-0'
                     }`}
                   />

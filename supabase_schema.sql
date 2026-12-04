@@ -187,21 +187,21 @@ ON CONFLICT (id) DO UPDATE SET
 -- 10B. Seed Sub-Services (10 Cleaning, 4 Painting)
 INSERT INTO public.sub_services (id, category_id, name, name_ta, description, description_ta, duration_min, price_from, image_url, active, sort_order)
 VALUES
-  ('bathroom', 'cleaning', 'Bathroom', 'குளியலறை', 'Scrub tiles, taps, glass and fittings to remove hard water stains.', 'டைல்ஸ், குழாய் மற்றும் கண்ணாடியில் உள்ள கறைகளைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/bathroom.webp', TRUE, 1),
-  ('toilet', 'cleaning', 'Toilet', 'கழிப்பறை', 'Wash and disinfect the bowl, flush tank and surrounding floor.', 'கழிப்பறை கோப்பை, டேங்க் மற்றும் தரையைக் கிருமிநாசினி கொண்டு சுத்தம் செய்தல்.', NULL, NULL, '/images/services/toilet.webp', TRUE, 2),
-  ('garden', 'cleaning', 'Garden', 'தோட்டம்', 'Clear dry leaves, sweep pathways and tidy outdoor space.', 'காய்ந்த இலைகளை அகற்றி நடைபாதை மற்றும் தோட்டத்தைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/garden.webp', TRUE, 3),
-  ('kitchen', 'cleaning', 'Kitchen', 'சமையலறை', 'Clean counter, sink, stove tiles and outer cabinet surfaces.', 'மேடை, சிங்க், அடுப்பு டைல்ஸ் மற்றும் அலமாரி வெளிப்புறத்தைத் துடைத்தல்.', NULL, NULL, '/images/services/kitchen.webp', TRUE, 4),
-  ('sofa', 'cleaning', 'Sofa', 'சோபா', 'Vacuum dust and shampoo fabric cushions to lift spots.', 'தூசியை எடுத்து துணி மெத்தை கறைகளை ஷாம்பூ கொண்டு சுத்தம் செய்தல்.', NULL, NULL, '/images/services/sofa.webp', TRUE, 5),
-  ('tiles', 'cleaning', 'Tiles', 'டைல்ஸ் தரை', 'Machine scrub floors and clean grout lines across rooms.', 'எந்திரம் மூலம் டைல்ஸ் தரை மற்றும் இணைப்பு இடைவெளிகளைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/tiles.webp', TRUE, 6),
-  ('terrace', 'cleaning', 'Terrace', 'மாடி', 'Sweep moss, clear drain outlets and wash open terrace floors.', 'பாசி நீக்கி, மழைநீர் வடிகால் துளைகளைத் திறந்து மாடியைக் கழுவுதல்.', NULL, NULL, '/images/services/terrace.webp', TRUE, 7),
-  ('room', 'cleaning', 'Room', 'அறை', 'Dust walls, wipe shelves, clean switchboards and mop floors.', 'சுவர் தூசி தட்டி, அலமாரி துடைத்து தரையை மாப் போடுதல்.', NULL, NULL, '/images/services/room.webp', TRUE, 8),
-  ('fan_cleaning', 'cleaning', 'Fan cleaning', 'மின்விசிறி சுத்தம்', 'Wipe ceiling and exhaust fan blades and remove built-up dust.', 'சீலிங் மற்றும் எக்ஸாஸ்ட் மின்விசிறி இறக்கைகளில் உள்ள தூசியைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/fan-cleaning.webp', TRUE, 9),
-  ('window_cleaning', 'cleaning', 'Window cleaning', 'ஜன்னல் சுத்தம்', 'Clean glass panes, sliding tracks, frames and grills.', 'கண்ணாடி, ஸ்லைடிங் டிராக் மற்றும் கம்பிகளைத் துடைத்து சுத்தம் செய்தல்.', NULL, NULL, '/images/services/window-cleaning.webp', TRUE, 10),
-  ('wall', 'painting', 'Wall', 'சுவர்', 'Fill small cracks, sand smooth and apply two coats on walls.', 'சிறிய விரிசல்களை அடைத்து, தேய்த்து இரண்டு கோட் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/services/wall.webp', TRUE, 1),
-  ('interior', 'painting', 'Interior', 'உட்புறம்', 'Paint bedroom, hall and ceiling surfaces with low-odor finish.', 'அறைகள், ஹால் மற்றும் கூரைக்கு குறைந்த வாசனையுடன் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/services/interior.webp', TRUE, 2),
-  ('exterior', 'painting', 'Exterior', 'வெளிப்புறம்', 'Apply weather-guard paint on outer compound and balcony walls.', 'வெளிப்புற சுவர் மற்றும் பால்கனிக்கு மழை வெயில் தாங்கும் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/services/exterior.webp', TRUE, 3),
-  ('enamel', 'painting', 'Enamel', 'எனாமல்', 'Coat metal gates, window grills and wooden doors with enamel.', 'இரும்பு கேட், ஜன்னல் கம்பி மற்றும் மர கதவுகளுக்கு எனாமல் பெயிண்ட் பூசுதல்.', NULL, NULL, '/images/services/enamel.webp', TRUE, 4)
-ON CONFLICT (id) DO NOTHING;
+  ('bathroom', 'cleaning', 'Bathroom', 'குளியலறை', 'Scrub tiles, taps, glass and fittings to remove hard water stains.', 'டைல்ஸ், குழாய் மற்றும் கண்ணாடியில் உள்ள கறைகளைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/bathroom.jpg', TRUE, 1),
+  ('toilet', 'cleaning', 'Toilet', 'கழிப்பறை', 'Wash and disinfect the bowl, flush tank and surrounding floor.', 'கழிப்பறை கோப்பை, டேங்க் மற்றும் தரையைக் கிருமிநாசினி கொண்டு சுத்தம் செய்தல்.', NULL, NULL, '/images/services/bathroom.jpg', TRUE, 2),
+  ('garden', 'cleaning', 'Garden', 'தோட்டம்', 'Clear dry leaves, sweep pathways and tidy outdoor space.', 'காய்ந்த இலைகளை அகற்றி நடைபாதை மற்றும் தோட்டத்தைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/cleaning.jpg', TRUE, 3),
+  ('kitchen', 'cleaning', 'Kitchen', 'சமையலறை', 'Clean counter, sink, stove tiles and outer cabinet surfaces.', 'மேடை, சிங்க், அடுப்பு டைல்ஸ் மற்றும் அலமாரி வெளிப்புறத்தைத் துடைத்தல்.', NULL, NULL, '/images/plumber.jpg', TRUE, 4),
+  ('sofa', 'cleaning', 'Sofa', 'சோபா', 'Vacuum dust and shampoo fabric cushions to lift spots.', 'தூசியை எடுத்து துணி மெத்தை கறைகளை ஷாம்பூ கொண்டு சுத்தம் செய்தல்.', NULL, NULL, '/images/services/sofa.jpg', TRUE, 5),
+  ('tiles', 'cleaning', 'Tiles', 'டைல்ஸ் தரை', 'Machine scrub floors and clean grout lines across rooms.', 'எந்திரம் மூலம் டைல்ஸ் தரை மற்றும் இணைப்பு இடைவெளிகளைச் சுத்தம் செய்தல்.', NULL, NULL, '/images/services/tiles.jpg', TRUE, 6),
+  ('terrace', 'cleaning', 'Terrace', 'மாடி', 'Sweep moss, clear drain outlets and wash open terrace floors.', 'பாசி நீக்கி, மழைநீர் வடிகால் துளைகளைத் திறந்து மாடியைக் கழுவுதல்.', NULL, NULL, '/images/services/tiles.jpg', TRUE, 7),
+  ('room', 'cleaning', 'Room', 'அறை', 'Dust walls, wipe shelves, clean switchboards and mop floors.', 'சுவர் தூசி தட்டி, அலமாரி துடைத்து தரையை மாப் போடுதல்.', NULL, NULL, '/images/cleaning.jpg', TRUE, 8),
+  ('fan_cleaning', 'cleaning', 'Fan cleaning', 'மின்விசிறி சுத்தம்', 'Wipe ceiling and exhaust fan blades and remove built-up dust.', 'சீலிங் மற்றும் எக்ஸாஸ்ட் மின்விசிறி இறக்கைகளில் உள்ள தூசியைச் சுத்தம் செய்தல்.', NULL, NULL, '/assets/fan-cleaning.jpg', TRUE, 9),
+  ('window_cleaning', 'cleaning', 'Window cleaning', 'ஜன்னல் சுத்தம்', 'Clean glass panes, sliding tracks, frames and grills.', 'கண்ணாடி, ஸ்லைடிங் டிராக் மற்றும் கம்பிகளைத் துடைத்து சுத்தம் செய்தல்.', NULL, NULL, '/images/services/bathroom.jpg', TRUE, 10),
+  ('wall', 'painting', 'Wall', 'சுவர்', 'Fill small cracks, sand smooth and apply two coats on walls.', 'சிறிய விரிசல்களை அடைத்து, தேய்த்து இரண்டு கோட் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/services/wall.jpg', TRUE, 1),
+  ('interior', 'painting', 'Interior', 'உட்புறம்', 'Paint bedroom, hall and ceiling surfaces with low-odor finish.', 'அறைகள், ஹால் மற்றும் கூரைக்கு குறைந்த வாசனையுடன் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/painting.jpg', TRUE, 2),
+  ('exterior', 'painting', 'Exterior', 'வெளிப்புறம்', 'Apply weather-guard paint on outer compound and balcony walls.', 'வெளிப்புற சுவர் மற்றும் பால்கனிக்கு மழை வெயில் தாங்கும் பெயிண்ட் அடித்தல்.', NULL, NULL, '/images/services/wall.jpg', TRUE, 3),
+  ('enamel', 'painting', 'Enamel', 'எனாமல்', 'Coat metal gates, window grills and wooden doors with enamel.', 'இரும்பு கேட், ஜன்னல் கம்பி மற்றும் மர கதவுகளுக்கு எனாமல் பெயிண்ட் பூசுதல்.', NULL, NULL, '/images/services/wall.jpg', TRUE, 4)
+ON CONFLICT (id) DO UPDATE SET image_url = EXCLUDED.image_url;
 
 -- 11. Helper to read normalized 10-digit phone from authenticated JWT claims
 CREATE OR REPLACE FUNCTION public.current_user_phone()

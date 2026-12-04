@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { resolveSubServiceImageUrl } from '../services/catalogService';
 import {
   ArrowLeft,
   Plus,
@@ -89,7 +90,7 @@ export default function ServiceDetailScreen() {
             : sub.description || (lang === 'ta' ? category.descTamil : category.desc),
         durationMin: sub.durationMin ? Number(sub.durationMin) : null,
         priceFrom: sub.priceFrom ? Number(sub.priceFrom) : null,
-        imageUrl: sub.imageUrl || `/images/services/${sub.id.replace(/_/g, '-')}.webp`,
+        imageUrl: resolveSubServiceImageUrl(sub.id, sub.imageUrl),
         options: Array.isArray(sub.options) ? sub.options : [],
       }));
     }
